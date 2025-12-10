@@ -1,0 +1,1492 @@
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gym Serra: Gimnasio líder en México para entrenamiento de fuerza, parkour y gimnasia. Únete y alcanza tus metas fitness.">
+  <meta name="keywords" content="gimnasio, parkour, gimnasia, entrenamiento, México, fitness">
+  <title>Gym Serra</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    /* Estilos minimalistas, discretos y elegantes */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    /* Navbar elegante y minimalista */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+    .nav-surface {
+      min-height: 60px;
+    }
+    @media (min-width: 768px) {
+      .nav-surface {
+        min-height: 75px;
+      }
+    }
+    .nav-link {
+      transition: all 0.3s ease;
+      position: relative;
+      border-radius: 0.5rem;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover {
+      color: #2563eb;
+      background: rgba(37, 99, 235, 0.05);
+    }
+    .nav-link:hover::after {
+      width: 80%;
+    }
+    .nav-brand {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: all 0.3s ease;
+    }
+    
+    /* Secciones con animación sutil */
+    .section-elegant {
+      animation: fadeInUp 0.6s ease-out backwards;
+    }
+    .section-elegant:nth-child(1) { animation-delay: 0.1s; }
+    .section-elegant:nth-child(2) { animation-delay: 0.2s; }
+    .section-elegant:nth-child(3) { animation-delay: 0.3s; }
+    
+    /* Tarjetas elegantes y discretas */
+    .card-elegant {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: white;
+    }
+    .card-elegant:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+      border-color: rgba(37, 99, 235, 0.15);
+    }
+    
+    /* Botones elegantes */
+    .btn-elegant {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.75rem;
+    }
+    .btn-elegant::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.5s, height 0.5s;
+    }
+    .btn-elegant:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    .btn-elegant:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    }
+    .btn-elegant:active {
+      transform: translateY(0);
+    }
+    
+    /* Inputs elegantes */
+    .input-elegant {
+      transition: all 0.3s ease;
+      border: 2px solid rgba(0, 0, 0, 0.1);
+      border-radius: 0.75rem;
+    }
+    .input-elegant:focus {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+      border-color: #2563eb;
+      outline: none;
+    }
+    
+    /* Partículas sutiles */
+    .particles-container .particle {
+      opacity: 0.2;
+      animation: float 8s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      33% { transform: translateY(-15px) translateX(10px); }
+      66% { transform: translateY(-10px) translateX(-10px); }
+    }
+    
+    /* Iconos con gradiente sutil */
+    .icon-gradient {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Mejoras de accesibilidad */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    
+    /* Responsive mejorado */
+    @media (max-width: 768px) {
+      .section-elegant {
+        animation-delay: 0s !important;
+      }
+      .card-elegant:hover {
+        transform: none;
+      }
+    }
+    
+    /* Botón de idioma */
+    .language-toggle {
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    .language-toggle:hover {
+      background: rgba(37, 99, 235, 0.05);
+      border-color: rgba(37, 99, 235, 0.2);
+    }
+    
+  </style>
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Gym",
+    "name": "Gym Serra",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Ciudad de México",
+      "addressLocality": "Ciudad de México",
+      "postalCode": "01000",
+      "addressCountry": "MX"
+    },
+    "openingHours": "Mo-Fr 06:00-22:00, Sa 07:00-20:00, Su 08:00-18:00",
+    "telephone": "+52-55-1234-5678",
+    "url": "https://gymserra.com"
+  }
+  </script>
+</head>
+<body class="bg-white text-gray-800 font-sans" onload="initAnimations()">
+
+  <!-- Pop-up de Promoción -->
+  <div id="promo-popup" class="promo-popup">
+    <button class="close-btn" onclick="closePromoPopup()">✕</button>
+    <h3 class="text-xl font-bold mb-2">¡OFERTA ESPECIAL!</h3>
+    <p class="mb-3">50% de descuento en tu primera mensualidad si te inscribes este mes.</p>
+    <a href="#precios" class="inline-block bg-white text-red-500 px-4 py-2 rounded-lg font-bold hover:bg-red-100 transition">Ver Planes</a>
+  </div>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="text-4xl font-bold text-blue-700 animate-pulse">Cargando...</div>
+  </div>
+
+  <!-- NAVBAR Mejorado -->
+  <header class="navbar fixed w-full z-50">
+    <div class="w-full">
+      <div class="nav-surface flex flex-col md:flex-row items-center md:items-center justify-between gap-y-4 md:gap-y-0 py-3 md:py-4">
+        <!-- Brand mejorado - Completamente a la izquierda -->
+        <div class="brand flex items-center w-full md:w-auto md:justify-start md:flex-shrink-0 md:pl-2 lg:pl-4">
+          <a href="#inicio" class="flex items-center gap-2 group">
+            <img src="assets/logo-gym-serra.jpg" alt="Gym Serra" id="logo-image" class="h-10 md:h-12 w-auto object-contain transition-transform group-hover:scale-105" loading="lazy">
+            <span class="nav-brand text-lg md:text-xl font-bold whitespace-nowrap">Gym Serra</span>
+          </a>
+        </div>
+
+        <!-- Enlaces de navegación - Distribuidos a lo largo del espacio -->
+        <nav class="hidden md:flex items-center flex-1 w-full">
+          <ul class="flex items-center justify-between w-full px-2 md:px-4 lg:px-8">
+            <li><a href="#inicio" class="nav-link px-3 py-2 text-base md:text-lg text-gray-700 font-semibold hover:text-blue-600 whitespace-nowrap" data-translate="nav.inicio">Inicio</a></li>
+            <li><a href="#nosotros" class="nav-link px-3 py-2 text-base md:text-lg text-gray-700 font-semibold hover:text-blue-600 whitespace-nowrap" data-translate="nav.nosotros">Nosotros</a></li>
+            <li><a href="#servicios" class="nav-link px-3 py-2 text-base md:text-lg text-gray-700 font-semibold hover:text-blue-600 whitespace-nowrap" data-translate="nav.servicios">Servicios</a></li>
+            <li><a href="#precios" class="nav-link px-3 py-2 text-base md:text-lg text-gray-700 font-semibold hover:text-blue-600 whitespace-nowrap" data-translate="nav.precios">Precios</a></li>
+            <li><a href="#entrenadores" class="nav-link px-3 py-2 text-base md:text-lg text-gray-700 font-semibold hover:text-blue-600 whitespace-nowrap" data-translate="nav.entrenadores">Entrenadores</a></li>
+            <li><a href="#testimonios" class="nav-link px-3 py-2 text-base md:text-lg text-gray-700 font-semibold hover:text-blue-600 whitespace-nowrap" data-translate="nav.testimonios">Testimonios</a></li>
+            <li><a href="#galeria" class="nav-link px-3 py-2 text-base md:text-lg text-gray-700 font-semibold hover:text-blue-600 whitespace-nowrap" data-translate="nav.galeria">Galería</a></li>
+            <li><a href="tienda.php" class="nav-link px-3 py-2 text-base md:text-lg text-gray-700 font-semibold hover:text-blue-600 whitespace-nowrap" data-translate="nav.tienda">Tienda</a></li>
+            <li><a href="#contacto" class="nav-link px-3 py-2 text-base md:text-lg text-gray-700 font-semibold hover:text-blue-600 whitespace-nowrap" data-translate="nav.contacto">Contacto</a></li>
+          </ul>
+        </nav>
+        
+        <!-- Área de usuario/autenticación - Mejor separación -->
+        <div id="user-auth-area" class="flex items-center gap-2 md:gap-3 md:pl-4 md:pr-2 lg:pr-4 md:border-l md:border-gray-200 md:flex-shrink-0">
+            <!-- Se cargará dinámicamente con JavaScript desde user_status.php -->
+        </div>
+        
+        <!-- Botón de idioma -->
+        <button id="language-toggle" class="language-toggle flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors mr-2 md:mr-0" aria-label="Cambiar idioma" title="English / Español">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+          </svg>
+          <span id="language-text" class="text-sm font-semibold text-gray-700">ES</span>
+        </button>
+        
+        <!-- Botón menú móvil -->
+        <button id="menu-toggle" class="md:hidden text-gray-700 p-2 rounded-lg hover:bg-gray-100 transition-colors ml-auto">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Menú Mobile Mejorado -->
+      <nav id="mobile-menu" class="hidden md:hidden mt-2 bg-white/95 backdrop-blur-md border border-gray-200 rounded-lg shadow-lg">
+        <ul class="flex flex-col p-4 space-y-1">
+          <li><a href="#inicio" class="nav-link block px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors" data-translate="nav.inicio">Inicio</a></li>
+          <li><a href="#nosotros" class="nav-link block px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors" data-translate="nav.nosotros">Nosotros</a></li>
+          <li><a href="#servicios" class="nav-link block px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors" data-translate="nav.servicios">Servicios</a></li>
+          <li><a href="#precios" class="nav-link block px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors" data-translate="nav.precios">Precios</a></li>
+          <li><a href="#entrenadores" class="nav-link block px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors" data-translate="nav.entrenadores">Entrenadores</a></li>
+          <li><a href="#testimonios" class="nav-link block px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors" data-translate="nav.testimonios">Testimonios</a></li>
+          <li><a href="#galeria" class="nav-link block px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors" data-translate="nav.galeria">Galería</a></li>
+          <li><a href="tienda.php" class="nav-link block px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors" data-translate="nav.tienda">Tienda</a></li>
+          <li><a href="#contacto" class="nav-link block px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors" data-translate="nav.contacto">Contacto</a></li>
+          <li id="mobile-auth-links" class="pt-3 mt-3 border-t border-gray-200">
+            <!-- Se cargará dinámicamente con JavaScript -->
+          </li>
+          <li class="pt-3 mt-3 border-t border-gray-200">
+            <button id="language-toggle-mobile" class="language-toggle w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+              </svg>
+              <span id="language-text-mobile" class="text-sm font-semibold">Español / English</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Botón Flotante WhatsApp + Asistente -->
+  <div class="floating-actions" aria-label="Acciones de contacto">
+    <button id="chatbot-toggle" type="button" class="chatbot-toggle" aria-haspopup="dialog" aria-controls="chatbot-widget" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2a9 9 0 0 0-9 9 8.88 8.88 0 0 0 2.23 5.87l-.7 3.14a.75.75 0 0 0 .9.9l3.14-.7A8.88 8.88 0 0 0 12 21h0a9 9 0 0 0 0-18Zm4.5 9.75h-9a.75.75 0 0 1 0-1.5h9a.75.75 0 0 1 0 1.5Zm-2 3.5h-5a.75.75 0 0 1 0-1.5h5a.75.75 0 1 1 0 1.5Zm2-7h-9a.75.75 0 0 1 0-1.5h9a.75.75 0 0 1 0 1.5Z"/>
+      </svg>
+    </button>
+    <a href="https://wa.me/521234567890" target="_blank" class="floating-whatsapp" aria-label="Abrir chat de WhatsApp">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="w-6 h-6">
+    </a>
+  </div>
+
+  <div id="chatbot-widget" class="chatbot-widget" role="dialog" aria-modal="false" aria-labelledby="chatbot-title">
+    <div class="chatbot-header">
+      <div class="chatbot-header-info">
+        <div class="chatbot-avatar">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a5 5 0 0 0-5 5v1H6a2 2 0 0 0-2 2v3a6 6 0 0 0 6 6h4a6 6 0 0 0 6-6V10a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm0 2a3 3 0 0 1 3 3v1H9V7a3 3 0 0 1 3-3Zm-5 6h10v3a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4Z"/>
+            <path d="M9 16.5a1 1 0 1 0 2 0 .75.75 0 0 0-1.5 0Z"/>
+            <path d="M13 16.5a1 1 0 1 0 2 0 .75.75 0 0 0-1.5 0Z"/>
+          </svg>
+        </div>
+        <div>
+          <p id="chatbot-title" class="chatbot-title">Gerard</p>
+          <p class="chatbot-subtitle" data-translate="chatbot.resuelveDudas">Resuelve tus dudas en segundos</p>
+        </div>
+      </div>
+      <button id="chatbot-close" type="button" class="chatbot-close" aria-label="Cerrar asistente">×</button>
+    </div>
+    <div id="chatbot-messages" class="chatbot-messages" aria-live="polite"></div>
+    <div class="chatbot-typing" id="chatbot-typing" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="chatbot-suggestions" id="chatbot-suggestions">
+      <button type="button" class="chatbot-suggestion" data-question="¿Cuáles son los horarios de Gym Serra?">Horarios</button>
+      <button type="button" class="chatbot-suggestion" data-question="¿Qué planes y precios manejan?">Planes y precios</button>
+      <button type="button" class="chatbot-suggestion" data-question="Quiero una clase de prueba">Clase de prueba</button>
+      <button type="button" class="chatbot-suggestion" data-question="¿Dónde están ubicados?">Ubicación</button>
+      <button type="button" class="chatbot-suggestion" data-question="¿Cómo puedo reservar una clase?">Reservar</button>
+      <button type="button" class="chatbot-suggestion" data-question="Necesito contactar a alguien del gimnasio">Contacto</button>
+    </div>
+    <form id="chatbot-form" class="chatbot-form" autocomplete="off">
+      <label for="chatbot-input" class="sr-only">Escribe tu mensaje</label>
+      <button type="button" id="chatbot-audio-toggle" class="chatbot-control-button chatbot-audio-toggle" aria-label="Desactivar voz del asistente" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9v6a1 1 0 0 0 1.53.85L9 14h2a1 1 0 0 0 1-1V11a1 1 0 0 0-1-1H9L5.53 8.15A1 1 0 0 0 4 9Zm13 3a5 5 0 0 1-2.42 4.28 1 1 0 1 0 1 1.73A7 7 0 0 0 19 12a7 7 0 0 0-3.45-6 1 1 0 1 0-1 1.74A5 5 0 0 1 17 12Zm-3 0a2 2 0 0 1-1 1.73 1 1 0 1 0 1 1.73A4 4 0 0 0 16 12a4 4 0 0 0-2-3.46 1 1 0 1 0-1 1.74A2 2 0 0 1 14 12Z"/>
+        </svg>
+      </button>
+      <input id="chatbot-input" type="text" placeholder="Escribe tu pregunta..." data-translate="chatbot.escribePregunta" required>
+      <button type="submit" class="chatbot-send" aria-label="Enviar mensaje">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3.4 20.6a1 1 0 0 0 1.18.2l16-8a1 1 0 0 0 0-1.8l-16-8A1 1 0 0 0 3 3.9l1.8 5.4a1 1 0 0 0 .94.69H12a1 1 0 0 1 0 2H5.74a1 1 0 0 0-.94.69L3 19.1a1 1 0 0 0 .4 1.5Z"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- INICIO con Carrusel Mejorado -->
+  <section id="inicio" class="h-screen flex items-center justify-center text-white relative overflow-hidden" style="background-image: url('assets/1111.jpg'); background-size: cover; background-position: center;">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white/10"></div>
+    <div class="swiper mySwiper w-full h-full relative z-10">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide flex items-center justify-center text-center px-6">
+          <div class="max-w-4xl mx-auto">
+            <h2 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+              <span class="bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-purple-100" data-translate="hero.welcome">Bienvenido a Gym Serra</span>
+            </h2>
+            <p class="text-xl md:text-2xl mb-8 text-white/90 font-medium" data-translate="hero.welcomeDesc">Donde la disciplina, la fuerza y la superación se encuentran.</p>
+            <a href="#nosotros" class="btn-elegant inline-block bg-white text-blue-600 px-8 py-4 rounded-xl font-bold shadow-xl hover:bg-blue-50 transition-all" data-translate="hero.conocenos">Conócenos</a>
+          </div>
+        </div>
+        <div class="swiper-slide flex items-center justify-center text-center px-6">
+          <div class="max-w-4xl mx-auto">
+            <h2 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+              <span class="bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-purple-100" data-translate="hero.entrenaMejores">Entrena con los Mejores</span>
+            </h2>
+            <p class="text-xl md:text-2xl mb-8 text-white/90 font-medium" data-translate="hero.entrenaDesc">Clases de parkour y gimnasia de alto nivel.</p>
+            <a href="#servicios" class="btn-elegant inline-block bg-white text-blue-600 px-8 py-4 rounded-xl font-bold shadow-xl hover:bg-blue-50 transition-all" data-translate="hero.verServicios">Ver Servicios</a>
+          </div>
+        </div>
+        <div class="swiper-slide flex items-center justify-center text-center px-6">
+          <div class="max-w-4xl mx-auto">
+            <h2 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+              <span class="bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-purple-100" data-translate="hero.uneteHoy">Únete Hoy</span>
+            </h2>
+            <p class="text-xl md:text-2xl mb-8 text-white/90 font-medium" data-translate="hero.uneteDesc">Membresías flexibles para todos.</p>
+            <a href="#precios" class="btn-elegant inline-block bg-white text-blue-600 px-8 py-4 rounded-xl font-bold shadow-xl hover:bg-blue-50 transition-all" data-translate="hero.verPlanes">Ver Planes</a>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    </div>
+  </section>
+
+  <!-- NOSOTROS con Contador Mejorado -->
+  <section id="nosotros" class="py-20 md:py-24 bg-gradient-to-b from-white to-gray-50 animate-fade-in relative overflow-hidden">
+    <!-- Partículas móviles más sutiles -->
+    <div class="particles-container absolute inset-0 pointer-events-none">
+      <div class="particle" style="width: 20px; height: 20px; background: rgba(59, 130, 246, 0.2); left: 10%; top: 20%; animation-delay: 0s;"></div>
+      <div class="particle" style="width: 15px; height: 15px; background: rgba(16, 185, 129, 0.2); left: 25%; top: 60%; animation-delay: 2s;"></div>
+      <div class="particle" style="width: 25px; height: 25px; background: rgba(124, 58, 237, 0.2); left: 70%; top: 30%; animation-delay: 1s;"></div>
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="text-center mb-12 section-content">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600" data-translate="about.titulo">Nosotros</span>
+        </h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-translate="about.subtitulo">Conoce nuestra misión y las instalaciones de primer nivel</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+        <div class="section-content space-y-8">
+        <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+        </div>
+              <h3 class="text-2xl font-bold text-gray-900" data-translate="about.vision">Nuestra Visión</h3>
+        </div>
+            <p class="text-gray-600 leading-relaxed" data-translate="about.visionDesc">Ser el gimnasio líder en México en la formación de atletas de alto rendimiento y en la promoción del bienestar físico y mental.</p>
+      </div>
+          
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                </svg>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-900" data-translate="about.instalaciones">Instalaciones</h3>
+            </div>
+            <p class="text-gray-600 leading-relaxed" data-translate="about.instalacionesDesc">Contamos con áreas de entrenamiento de fuerza, cardio, gimnasia y parkour, además de espacios abiertos y zonas de recuperación.</p>
+          </div>
+        </div>
+        
+        <div class="section-content grid grid-cols-2 gap-4 about-gallery">
+          <img src="assets/2.jpeg" loading="lazy" class="rounded-2xl shadow-lg hover:shadow-xl transition-shadow">
+          <img src="assets/3.jpeg" loading="lazy" class="rounded-2xl shadow-lg hover:shadow-xl transition-shadow">
+          <img src="assets/4.jpeg" loading="lazy" class="rounded-2xl shadow-lg hover:shadow-xl transition-shadow">
+          <img src="assets/5.jpeg" loading="lazy" class="rounded-2xl shadow-lg hover:shadow-xl transition-shadow">
+        </div>
+      </div>
+      
+      <!-- Contador Mejorado -->
+      <div class="text-center mt-16 section-content">
+        <h3 class="text-3xl font-bold text-gray-900 mb-12" data-translate="about.logros">Nuestros Logros</h3>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="card-elegant bg-white p-8 rounded-2xl">
+            <div class="text-5xl md:text-6xl font-extrabold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">
+            <span class="counter" data-target="500">0</span>+
+          </div>
+            <p class="text-gray-600 font-medium" data-translate="about.miembrosActivos">Miembros Activos</p>
+          </div>
+          <div class="card-elegant bg-white p-8 rounded-2xl">
+            <div class="text-5xl md:text-6xl font-extrabold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-600">
+            <span class="counter" data-target="10">0</span>+
+          </div>
+            <p class="text-gray-600 font-medium" data-translate="about.entrenadoresExpertos">Entrenadores Expertos</p>
+          </div>
+          <div class="card-elegant bg-white p-8 rounded-2xl">
+            <div class="text-5xl md:text-6xl font-extrabold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-600">
+            <span class="counter" data-target="5">0</span>+
+            </div>
+            <p class="text-gray-600 font-medium" data-translate="about.anosExperiencia">Años de Experiencia</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS Mejorado -->
+  <section id="servicios" class="py-20 md:py-24 bg-white animate-fade-in">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 section-content">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600" data-translate="services.titulo">Servicios</span>
+        </h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-translate="services.subtitulo">Todo lo que necesitas para alcanzar tus metas fitness</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card-elegant bg-gradient-to-br from-green-50 to-emerald-50 p-8 rounded-2xl">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+        </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4" data-translate="services.horarios">Horarios</h3>
+          <p class="text-gray-600 mb-6 leading-relaxed" data-translate="services.horariosDesc">Lunes a Viernes: 6 AM - 10 PM<br>Sábado: 7 AM - 8 PM<br>Domingo: 8 AM - 6 PM</p>
+        </div>
+        
+        <div class="card-elegant bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-2xl">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4" data-translate="services.membresias">Membresías</h3>
+          <p class="text-gray-600 mb-6 leading-relaxed" data-translate="services.membresiasDesc">Mensual, trimestral y anual. Promociones especiales en temporadas y para estudiantes.</p>
+          <a href="#precios" class="btn-elegant inline-block bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all" data-translate="services.verDetalles">Ver Detalles</a>
+        </div>
+        
+        <div class="card-elegant bg-gradient-to-br from-purple-50 to-pink-50 p-8 rounded-2xl">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Clases y Disponibilidad</h3>
+          <p class="text-gray-600 mb-6 leading-relaxed">Entrenamiento personalizado, clases grupales, parkour y gimnasia con entrenadores expertos.</p>
+          <a href="#reservas" class="btn-elegant inline-block bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all">
+            Reservar Clase
+          </a>
+        </div>
+      </div>
+      <!-- Calendario de Clases (Placeholder: Embed Google Calendar) -->
+      <div id="calendario" class="mt-12 text-center">
+        <h3 class="text-2xl font-bold text-blue-700 mb-2">Horarios de Clases</h3>
+        <p class="text-gray-600 mb-6">Selecciona un día para ver horarios y disponibilidad.</p>
+        <div class="max-w-4xl mx-auto bg-gradient-to-r from-purple-600 to-indigo-700 p-2 rounded-xl shadow-lg">
+          <div class="bg-white rounded-lg overflow-hidden">
+            <!-- Tabs para días de la semana -->
+            <div class="flex flex-wrap text-sm font-medium text-center border-b">
+              <button class="horario-tab flex-grow py-3 px-4 bg-gray-100 hover:bg-blue-50 transition-all duration-300 border-b-2 border-transparent active" data-target="lunes">Lunes</button>
+              <button class="horario-tab flex-grow py-3 px-4 bg-gray-100 hover:bg-blue-50 transition-all duration-300 border-b-2 border-transparent" data-target="martes">Martes</button>
+              <button class="horario-tab flex-grow py-3 px-4 bg-gray-100 hover:bg-blue-50 transition-all duration-300 border-b-2 border-transparent" data-target="miercoles">Miércoles</button>
+              <button class="horario-tab flex-grow py-3 px-4 bg-gray-100 hover:bg-blue-50 transition-all duration-300 border-b-2 border-transparent" data-target="jueves">Jueves</button>
+              <button class="horario-tab flex-grow py-3 px-4 bg-gray-100 hover:bg-blue-50 transition-all duration-300 border-b-2 border-transparent" data-target="viernes">Viernes</button>
+              <button class="horario-tab flex-grow py-3 px-4 bg-gray-100 hover:bg-blue-50 transition-all duration-300 border-b-2 border-transparent" data-target="sabado">Sábado</button>
+              <button class="horario-tab flex-grow py-3 px-4 bg-gray-100 hover:bg-blue-50 transition-all duration-300 border-b-2 border-transparent" data-target="domingo">Domingo</button>
+            </div>
+
+            <!-- Contenido de horarios -->
+            <div class="horario-content active p-6" id="lunes">
+              <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-gradient-to-br from-blue-100 to-blue-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-blue-800">6:00 - 7:30</h4>
+                  <p class="text-blue-700">Entrenamiento Funcional</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-blue-500 text-white text-xs rounded-full">Disponible</span>
+                </div>
+                <div class="bg-gradient-to-br from-green-100 to-green-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-green-800">8:00 - 9:30</h4>
+                  <p class="text-green-700">Parkour Principiantes</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-green-500 text-white text-xs rounded-full">Disponible</span>
+                </div>
+                <div class="bg-gradient-to-br from-purple-100 to-purple-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-purple-800">10:00 - 11:30</h4>
+                  <p class="text-purple-700">Gimnasia Avanzada</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-red-500 text-white text-xs rounded-full">Completo</span>
+                </div>
+                <div class="bg-gradient-to-br from-yellow-100 to-yellow-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-yellow-800">16:00 - 17:30</h4>
+                  <p class="text-yellow-700">Parkour Avanzado</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-yellow-500 text-white text-xs rounded-full">Pocos lugares</span>
+                </div>
+                <div class="bg-gradient-to-br from-red-100 to-red-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-red-800">18:00 - 19:30</h4>
+                  <p class="text-red-700">Entrenamiento de Fuerza</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-blue-500 text-white text-xs rounded-full">Disponible</span>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-100 to-indigo-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-indigo-800">20:00 - 21:30</h4>
+                  <p class="text-indigo-700">Gimnasia Principiantes</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-blue-500 text-white text-xs rounded-full">Disponible</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="horario-content hidden p-6" id="martes">
+              <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-gradient-to-br from-pink-100 to-pink-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-pink-800">7:00 - 8:30</h4>
+                  <p class="text-pink-700">Yoga Fitness</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-blue-500 text-white text-xs rounded-full">Disponible</span>
+                </div>
+                <div class="bg-gradient-to-br from-blue-100 to-blue-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-blue-800">9:00 - 10:30</h4>
+                  <p class="text-blue-700">Gimnasia Intermedia</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-yellow-500 text-white text-xs rounded-full">Pocos lugares</span>
+                </div>
+                <div class="bg-gradient-to-br from-green-100 to-green-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-green-800">17:00 - 18:30</h4>
+                  <p class="text-green-700">Parkour Intermedio</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-blue-500 text-white text-xs rounded-full">Disponible</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contenido para otros días (oculto inicialmente) -->
+            <div class="horario-content hidden p-6" id="miercoles">
+              <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-gradient-to-br from-blue-100 to-blue-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-blue-800">6:30 - 8:00</h4>
+                  <p class="text-blue-700">Movilidad y Core</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-blue-500 text-white text-xs rounded-full">Disponible</span>
+                </div>
+                <div class="bg-gradient-to-br from-purple-100 to-purple-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-purple-800">10:00 - 11:30</h4>
+                  <p class="text-purple-700">Gimnasia Intermedia</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-yellow-500 text-white text-xs rounded-full">Pocos lugares</span>
+                </div>
+                <div class="bg-gradient-to-br from-green-100 to-green-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-green-800">18:30 - 20:00</h4>
+                  <p class="text-green-700">Parkour Principiantes</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-green-500 text-white text-xs rounded-full">Disponible</span>
+                </div>
+              </div>
+            </div>
+            <div class="horario-content hidden p-6" id="jueves">
+              <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-gradient-to-br from-indigo-100 to-indigo-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-indigo-800">7:00 - 8:30</h4>
+                  <p class="text-indigo-700">Gimnasia Básica</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-blue-500 text-white text-xs rounded-full">Disponible</span>
+                </div>
+                <div class="bg-gradient-to-br from-yellow-100 to-yellow-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-yellow-800">16:00 - 17:30</h4>
+                  <p class="text-yellow-700">Parkour Avanzado</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-red-500 text-white text-xs rounded-full">Completo</span>
+                </div>
+                <div class="bg-gradient-to-br from-red-100 to-red-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-red-800">19:00 - 20:30</h4>
+                  <p class="text-red-700">Fuerza y Potencia</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-blue-500 text-white text-xs rounded-full">Disponible</span>
+                </div>
+              </div>
+            </div>
+            <div class="horario-content hidden p-6" id="viernes">
+              <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-gradient-to-br from-green-100 to-green-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-green-800">6:00 - 7:30</h4>
+                  <p class="text-green-700">Entrenamiento Funcional</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-blue-500 text-white text-xs rounded-full">Disponible</span>
+                </div>
+                <div class="bg-gradient-to-br from-blue-100 to-blue-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-blue-800">9:30 - 11:00</h4>
+                  <p class="text-blue-700">Gimnasia Avanzada</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-yellow-500 text-white text-xs rounded-full">Pocos lugares</span>
+                </div>
+                <div class="bg-gradient-to-br from-purple-100 to-purple-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-purple-800">18:00 - 19:30</h4>
+                  <p class="text-purple-700">Parkour Intermedio</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-green-500 text-white text-xs rounded-full">Disponible</span>
+                </div>
+              </div>
+            </div>
+            <div class="horario-content hidden p-6" id="sabado">
+              <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-gradient-to-br from-yellow-100 to-yellow-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-yellow-800">8:00 - 9:30</h4>
+                  <p class="text-yellow-700">Parkour Familiar</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-blue-500 text-white text-xs rounded-full">Disponible</span>
+                </div>
+                <div class="bg-gradient-to-br from-red-100 to-red-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-red-800">10:00 - 11:30</h4>
+                  <p class="text-red-700">Circuito de Fuerza</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-yellow-500 text-white text-xs rounded-full">Pocos lugares</span>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-100 to-indigo-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-indigo-800">12:00 - 13:30</h4>
+                  <p class="text-indigo-700">Gimnasia Recreativa</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-green-500 text-white text-xs rounded-full">Disponible</span>
+                </div>
+              </div>
+            </div>
+            <div class="horario-content hidden p-6" id="domingo">
+              <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-gradient-to-br from-blue-100 to-blue-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-blue-800">9:00 - 10:30</h4>
+                  <p class="text-blue-700">Movilidad y Estiramientos</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-blue-500 text-white text-xs rounded-full">Disponible</span>
+                </div>
+                <div class="bg-gradient-to-br from-green-100 to-green-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-green-800">11:00 - 12:30</h4>
+                  <p class="text-green-700">Parkour Principiantes</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-green-500 text-white text-xs rounded-full">Disponible</span>
+                </div>
+                <div class="bg-gradient-to-br from-purple-100 to-purple-200 p-4 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
+                  <h4 class="font-bold text-purple-800">13:00 - 14:30</h4>
+                  <p class="text-purple-700">Gimnasia en Familia</p>
+                  <span class="inline-block mt-2 px-2 py-1 bg-yellow-500 text-white text-xs rounded-full">Pocos lugares</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRECIOS Y PLANES Mejorado -->
+  <section id="precios" class="py-20 md:py-24 bg-gradient-to-br from-gray-50 to-white animate-fade-in relative overflow-hidden">
+    <!-- Fondo con gradiente sutil -->
+    <div class="absolute inset-0 bg-gradient-to-r from-blue-50 via-purple-50 to-pink-50 opacity-50"></div>
+    
+    <!-- Formas decorativas sutiles -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+      <div class="absolute w-64 h-64 rounded-full bg-blue-200 opacity-10" style="top: -10%; left: 5%;"></div>
+      <div class="absolute w-96 h-96 rounded-full bg-purple-200 opacity-10" style="bottom: -20%; right: -10%;"></div>
+      <div class="absolute w-40 h-40 rounded-full bg-pink-200 opacity-10" style="top: 40%; right: 25%;"></div>
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="text-center mb-16 section-content">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600" data-translate="pricing.titulo">Precios y Planes</span>
+        </h2>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto" data-translate="pricing.subtitulo">Transforma tu cuerpo y mente con nuestros programas especializados</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Tarjeta 1 -->
+        <div class="card-elegant bg-white rounded-2xl shadow-lg overflow-hidden relative">
+          <div class="h-2 bg-gradient-to-r from-yellow-400 to-amber-500"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-bold text-gray-900 mb-3" data-translate="pricing.basico">Básico</h3>
+            <p class="text-gray-600 mb-6 leading-relaxed" data-translate="pricing.basicoDesc">Acceso ilimitado, clases grupales y zona de cardio.</p>
+            <div class="mb-6">
+              <span class="text-4xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 to-amber-600">$500</span>
+              <span class="text-gray-500 text-sm"> MXN/mes</span>
+            </div>
+            <a href="#membresias" class="btn-elegant block text-center bg-gradient-to-r from-yellow-400 to-amber-500 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all" data-translate="pricing.suscribirse">Suscribirse</a>
+          </div>
+        </div>
+        
+        <!-- Tarjeta 2 - Popular -->
+        <div class="card-elegant bg-white rounded-2xl shadow-xl overflow-hidden relative border-2 border-purple-200 transform scale-105">
+          <div class="h-2 bg-gradient-to-r from-purple-600 to-indigo-600"></div>
+          <div class="absolute top-4 right-4 bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-xs font-bold px-4 py-1 rounded-full shadow-lg" data-translate="pricing.popular">
+            POPULAR
+          </div>
+          <div class="p-8">
+            <h3 class="text-2xl font-bold text-gray-900 mb-3" data-translate="pricing.premium">Premium</h3>
+            <p class="text-gray-600 mb-6 leading-relaxed" data-translate="pricing.premiumDesc">Todo en Básico, entrenamiento personalizado y acceso a parkour.</p>
+            <div class="mb-6">
+              <span class="text-4xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-indigo-600">$800</span>
+              <span class="text-gray-500 text-sm"> MXN/mes</span>
+            </div>
+            <a href="#membresias" class="btn-elegant block text-center bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all">
+              Suscribirse
+            </a>
+          </div>
+        </div>
+        
+        <!-- Tarjeta 3 -->
+        <div class="card-elegant bg-white rounded-2xl shadow-lg overflow-hidden relative">
+          <div class="h-2 bg-gradient-to-r from-blue-500 to-cyan-500"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-bold text-gray-900 mb-3">Anual</h3>
+            <p class="text-gray-600 mb-6 leading-relaxed">Todo en Premium, descuento 20% y acceso VIP.</p>
+            <div class="mb-6">
+              <span class="text-4xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-cyan-500">$7000</span>
+              <span class="text-gray-500 text-sm"> MXN/año</span>
+            </div>
+            <a href="#membresias" class="btn-elegant block text-center bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all">
+              Suscribirse
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div id="membresias" class="mt-16 text-center section-content">
+        <a href="#contacto" class="btn-elegant inline-block bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold text-lg px-8 py-4 rounded-xl shadow-xl hover:shadow-2xl transition-all transform hover:scale-105">
+          ¡Agenda una clase de prueba GRATIS!
+        </a>
+        <p class="text-gray-600 mt-6">Para suscribirte, contacta vía formulario o WhatsApp. Integración con Stripe próximamente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTRENADORES Mejorado -->
+  <section id="entrenadores" class="py-20 md:py-24 bg-white animate-fade-in">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 section-content">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">Nuestros Entrenadores</span>
+        </h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">Profesionales certificados comprometidos con tu éxito</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card-elegant bg-white p-8 rounded-2xl text-center">
+          <div class="relative inline-block mb-6">
+            <img src="assets/6.jpeg" loading="lazy" class="rounded-2xl w-40 h-40 object-cover shadow-lg mx-auto">
+            <div class="absolute -bottom-2 -right-2 w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center shadow-lg">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+              </svg>
+        </div>
+        </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-2">Juan Pérez</h3>
+          <p class="text-gray-600 mb-4">Especialista en Parkour</p>
+          <p class="text-sm text-gray-500">10 años de experiencia</p>
+        </div>
+        
+        <div class="card-elegant bg-white p-8 rounded-2xl text-center">
+          <div class="relative inline-block mb-6">
+            <img src="assets/7.jpeg" loading="lazy" class="rounded-2xl w-40 h-40 object-cover shadow-lg mx-auto">
+            <div class="absolute -bottom-2 -right-2 w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center shadow-lg">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+              </svg>
+            </div>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-2">María López</h3>
+          <p class="text-gray-600 mb-4">Gimnasia Artística</p>
+          <p class="text-sm text-gray-500">Campeona nacional</p>
+        </div>
+        
+        <div class="card-elegant bg-white p-8 rounded-2xl text-center">
+          <div class="relative inline-block mb-6">
+            <img src="assets/8.jpeg" loading="lazy" class="rounded-2xl w-40 h-40 object-cover shadow-lg mx-auto">
+            <div class="absolute -bottom-2 -right-2 w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center shadow-lg">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+            </div>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-2">Carlos Ramírez</h3>
+          <p class="text-gray-600 mb-4">Fuerza y Condicionamiento</p>
+          <p class="text-sm text-gray-500">Experto certificado</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS con Carrusel Mejorado -->
+  <section id="testimonios" class="py-20 md:py-24 bg-gradient-to-b from-gray-50 to-white animate-fade-in">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 section-content">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">Testimonios</span>
+        </h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">Lo que dicen nuestros miembros sobre su experiencia</p>
+      </div>
+      <div class="swiper testimoniosSwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide p-8 bg-white rounded-2xl shadow-lg card-elegant">
+            <div class="flex items-center justify-center mb-4">
+              <img src="assets/2.jpeg" alt="Ana" class="rounded-full w-20 h-20 object-cover border-4 border-blue-100">
+            </div>
+            <p class="italic text-gray-700 mb-4 leading-relaxed">"Gym Serra cambió mi vida. Los entrenadores son increíbles y las instalaciones de primer nivel."</p>
+            <div class="flex justify-center mb-3 text-yellow-500">★★★★★</div>
+            <h4 class="text-center font-bold text-gray-900">- Ana G.</h4>
+          </div>
+          <div class="swiper-slide p-6 bg-white rounded-lg shadow-md">
+          <img src="assets/3.jpeg" alt="Luis" class="rounded-full mx-auto w-20 h-20 object-cover mb-4">
+            <p class="italic text-gray-700">"Instalaciones de primer nivel y clases motivadoras."</p>
+            <div class="mt-3 text-yellow-500">★★★★★</div>
+            <h4 class="mt-2 font-bold">- Luis M.</h4>
+          </div>
+          <div class="swiper-slide p-6 bg-white rounded-lg shadow-md">
+          <img src="assets/4.jpeg" alt="Sofía" class="rounded-full mx-auto w-20 h-20 object-cover mb-4">
+            <p class="italic text-gray-700">"Recomiendo el plan premium, vale cada peso."</p>
+            <div class="mt-3 text-yellow-500">★★★★★</div>
+            <h4 class="mt-2 font-bold">- Sofía R.</h4>
+          </div>
+          <div class="swiper-slide p-6 bg-white rounded-lg shadow-md">
+          <img src="assets/5.jpeg" alt="Ricardo" class="rounded-full mx-auto w-20 h-20 object-cover mb-4">
+            <p class="italic text-gray-700">"El enfoque en técnica y seguridad me dio mucha confianza."</p>
+            <div class="mt-3 text-yellow-500">★★★★★</div>
+            <h4 class="mt-2 font-bold">- Ricardo P.</h4>
+          </div>
+          <div class="swiper-slide p-6 bg-white rounded-lg shadow-md">
+          <img src="assets/6.jpeg" alt="Valeria" class="rounded-full mx-auto w-20 h-20 object-cover mb-4">
+            <p class="italic text-gray-700">"La comunidad es increíble, siempre hay motivación."</p>
+            <div class="mt-3 text-yellow-500">★★★★★</div>
+            <h4 class="mt-2 font-bold">- Valeria T.</h4>
+          </div>
+          <div class="swiper-slide p-6 bg-white rounded-lg shadow-md">
+          <img src="assets/7.jpeg" alt="Diego" class="rounded-full mx-auto w-20 h-20 object-cover mb-4">
+            <p class="italic text-gray-700">"Mejoré mi fuerza y movilidad en pocas semanas."</p>
+            <div class="mt-3 text-yellow-500">★★★★★</div>
+            <h4 class="mt-2 font-bold">- Diego C.</h4>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA con Lightbox -->
+  <section id="galeria" class="py-20 bg-white animate-fade-in">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold text-blue-700 mb-12">Galería</h2>
+      <!-- Filtros de galería -->
+      <div class="gallery-filter flex flex-wrap items-center justify-center gap-3 mb-8">
+        <button class="px-4 py-2 rounded-full bg-blue-600 text-white hover:bg-blue-700 transition" data-filter="all">Todas</button>
+        <button class="px-4 py-2 rounded-full bg-gray-200 text-gray-800 hover:bg-gray-300 transition" data-filter="parkour">Parkour</button>
+        <button class="px-4 py-2 rounded-full bg-gray-200 text-gray-800 hover:bg-gray-300 transition" data-filter="gimnasia">Gimnasia</button>
+        <button class="px-4 py-2 rounded-full bg-gray-200 text-gray-800 hover:bg-gray-300 transition" data-filter="entrenamiento">Entrenamiento</button>
+      </div>
+
+      <!-- Grid de galería mejorada -->
+      <div class="gallery-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <!-- Parkour (5) -->
+        <figure class="gallery-item relative rounded-lg overflow-hidden shadow-md" data-category="parkour">
+          <img src="assets/2.jpeg" alt="Parkour • Salto libre" loading="lazy" class="w-full h-64 object-cover cursor-pointer" onclick="openLightboxFromElement(this)">
+          <figcaption class="overlay-caption">Parkour • Salto libre</figcaption>
+        </figure>
+        <figure class="gallery-item relative rounded-lg overflow-hidden shadow-md" data-category="parkour">
+          <img src="assets/7.jpeg" alt="Parkour • Escalada urbana" loading="lazy" class="w-full h-64 object-cover cursor-pointer" onclick="openLightboxFromElement(this)">
+          <figcaption class="overlay-caption">Parkour • Escalada urbana</figcaption>
+        </figure>
+        <figure class="gallery-item relative rounded-lg overflow-hidden shadow-md" data-category="parkour">
+          <img src="assets/9.jpeg" alt="Parkour • Salto sobre barandales" loading="lazy" class="w-full h-64 object-cover cursor-pointer" onclick="openLightboxFromElement(this)">
+          <figcaption class="overlay-caption">Parkour • Barandales</figcaption>
+        </figure>
+        <figure class="gallery-item relative rounded-lg overflow-hidden shadow-md" data-category="parkour">
+          <img src="assets/10.jpeg" alt="Parkour • Técnica de salto" loading="lazy" class="w-full h-64 object-cover cursor-pointer" onclick="openLightboxFromElement(this)">
+          <figcaption class="overlay-caption">Parkour • Técnica de salto</figcaption>
+        </figure>
+        <figure class="gallery-item relative rounded-lg overflow-hidden shadow-md" data-category="parkour">
+          <img src="assets/1.jpeg" alt="Parkour • Entrenamiento en gimnasio" loading="lazy" class="w-full h-64 object-cover cursor-pointer" onclick="openLightboxFromElement(this)">
+          <figcaption class="overlay-caption">Parkour • Entrenamiento</figcaption>
+        </figure>
+
+        <!-- Gimnasia (5) -->
+        <figure class="gallery-item relative rounded-lg overflow-hidden shadow-md" data-category="gimnasia">
+          <img src="assets/3.jpeg" alt="Gimnasia • Barras" loading="lazy" class="w-full h-64 object-cover cursor-pointer" onclick="openLightboxFromElement(this)">
+          <figcaption class="overlay-caption">Gimnasia • Barras</figcaption>
+        </figure>
+        <figure class="gallery-item relative rounded-lg overflow-hidden shadow-md" data-category="gimnasia">
+          <img src="assets/6.jpeg" alt="Gimnasia • Viga de equilibrio" loading="lazy" class="w-full h-64 object-cover cursor-pointer" onclick="openLightboxFromElement(this)">
+          <figcaption class="overlay-caption">Gimnasia • Viga</figcaption>
+        </figure>
+        <figure class="gallery-item relative rounded-lg overflow-hidden shadow-md" data-category="gimnasia">
+          <img src="assets/11.jpeg" alt="Gimnasia • Anillas" loading="lazy" class="w-full h-64 object-cover cursor-pointer" onclick="openLightboxFromElement(this)">
+          <figcaption class="overlay-caption">Gimnasia • Anillas</figcaption>
+        </figure>
+        <figure class="gallery-item relative rounded-lg overflow-hidden shadow-md" data-category="gimnasia">
+          <img src="assets/12.jpeg" alt="Gimnasia • Suelo" loading="lazy" class="w-full h-64 object-cover cursor-pointer" onclick="openLightboxFromElement(this)">
+          <figcaption class="overlay-caption">Gimnasia • Suelo</figcaption>
+        </figure>
+        <figure class="gallery-item relative rounded-lg overflow-hidden shadow-md" data-category="gimnasia">
+          <img src="assets/13.jpeg" alt="Gimnasia • Entrenamiento técnico" loading="lazy" class="w-full h-64 object-cover cursor-pointer" onclick="openLightboxFromElement(this)">
+          <figcaption class="overlay-caption">Gimnasia • Técnica</figcaption>
+        </figure>
+
+        <!-- Entrenamiento (5) -->
+        <figure class="gallery-item relative rounded-lg overflow-hidden shadow-md" data-category="entrenamiento">
+          <img src="assets/4.jpeg" alt="Entrenamiento • Funcional" loading="lazy" class="w-full h-64 object-cover cursor-pointer" onclick="openLightboxFromElement(this)">
+          <figcaption class="overlay-caption">Entrenamiento • Funcional</figcaption>
+        </figure>
+        <figure class="gallery-item relative rounded-lg overflow-hidden shadow-md" data-category="entrenamiento">
+          <img src="assets/5.jpeg" alt="Entrenamiento • Fuerza con kettlebells" loading="lazy" class="w-full h-64 object-cover cursor-pointer" onclick="openLightboxFromElement(this)">
+          <figcaption class="overlay-caption">Entrenamiento • Kettlebells</figcaption>
+        </figure>
+        <figure class="gallery-item relative rounded-lg overflow-hidden shadow-md" data-category="entrenamiento">
+          <img src="assets/8.jpeg" alt="Entrenamiento • Core" loading="lazy" class="w-full h-64 object-cover cursor-pointer" onclick="openLightboxFromElement(this)">
+          <figcaption class="overlay-caption">Entrenamiento • Core</figcaption>
+        </figure>
+        <figure class="gallery-item relative rounded-lg overflow-hidden shadow-md" data-category="entrenamiento">
+          <img src="assets/14.jpeg" alt="Entrenamiento • Press banca" loading="lazy" class="w-full h-64 object-cover cursor-pointer" onclick="openLightboxFromElement(this)">
+          <figcaption class="overlay-caption">Entrenamiento • Fuerza</figcaption>
+        </figure>
+        <figure class="gallery-item relative rounded-lg overflow-hidden shadow-md" data-category="entrenamiento">
+          <img src="assets/1.jpeg" alt="Entrenamiento • Circuito en gimnasio" loading="lazy" class="w-full h-64 object-cover cursor-pointer" onclick="openLightboxFromElement(this)">
+          <figcaption class="overlay-caption">Entrenamiento • Circuito</figcaption>
+        </figure>
+      </div>
+
+      <!-- Lightbox mejorado -->
+      <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+        <div class="lightbox-inner" onclick="event.stopPropagation()">
+          <button class="lightbox-close" aria-label="Cerrar" onclick="closeLightbox(event)">✕</button>
+          <button class="lightbox-prev" aria-label="Anterior" onclick="prevLightbox()">‹</button>
+          <img id="lightbox-img" src="" alt="Imagen de galería">
+          <button class="lightbox-next" aria-label="Siguiente" onclick="nextLightbox()">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTICIAS / BLOG -->
+  <section id="noticias" class="py-20 bg-gray-100 animate-fade-in">
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Hero Blog -->
+      <div class="blog-hero relative overflow-hidden rounded-2xl shadow-xl mb-10">
+        <div class="blog-hero-bg absolute inset-0"></div>
+        <div class="relative z-10 p-8 md:p-12">
+          <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-4">Blog y Noticias</h2>
+          <p class="text-white/90 max-w-2xl">Artículos, tips y novedades sobre Parkour, Gimnasia y entrenamiento en Gym Serra.</p>
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button class="blog-filter active" data-filter="all">Todo</button>
+            <button class="blog-filter" data-filter="parkour">Parkour</button>
+            <button class="blog-filter" data-filter="gimnasia">Gimnasia</button>
+            <button class="blog-filter" data-filter="entrenamiento">Entrenamiento</button>
+            <button class="blog-filter" data-filter="anuncios">Anuncios</button>
+          </div>
+          <div class="mt-6 max-w-xl">
+            <input id="blog-search" type="text" placeholder="Buscar artículos (ej. fuerza, movilidad, eventos)" class="w-full p-3 rounded-md border border-white/30 bg-white/20 text-white placeholder-white/80" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Artículo Destacado -->
+      <article class="featured-article grid md:grid-cols-2 gap-6 items-center mb-10">
+        <div class="rounded-2xl overflow-hidden shadow-md">
+          <img src="assets/15.jpeg" alt="Entrenamiento funcional en Gym Serra" class="w-full h-64 md:h-full object-cover">
+        </div>
+        <div class="bg-white rounded-2xl p-6 md:p-8 shadow-md">
+          <span class="category-chip">Entrenamiento</span>
+          <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-3">Guía práctica: Fuerza y movilidad para principiantes</h3>
+          <p class="text-gray-700 mt-3">Un programa de 4 semanas para comenzar en el mundo del entrenamiento funcional, con ejercicios seguros y progresivos.</p>
+          <div class="blog-meta mt-4">Hace 3 días • 6 min de lectura</div>
+        </div>
+      </article>
+
+      <!-- Grid de Artículos -->
+      <div class="blog-grid">
+        <!-- Cada tarjeta usa data-cat para filtros y data-title para búsqueda -->
+        <article class="article-card" data-cat="parkour" data-title="Progresiones de parkour para principiantes">
+          <div class="thumb"><img src="assets/11.jpeg" alt="Progresiones de parkour"/></div>
+          <div class="content">
+            <span class="category-chip">Parkour</span>
+            <h4 class="title">Progresiones de parkour para principiantes</h4>
+            <p class="excerpt">Saltos básicos, aterrizajes seguros y coordinación para dar tus primeros pasos con confianza.</p>
+            <div class="blog-meta">Hace 1 semana • 5 min</div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="gimnasia" data-title="Rutina de core para gimnasia artística">
+          <div class="thumb"><img src="assets/13.jpeg" alt="Rutina de core"/></div>
+          <div class="content">
+            <span class="category-chip">Gimnasia</span>
+            <h4 class="title">Rutina de core para gimnasia artística</h4>
+            <p class="excerpt">Fortalece tu zona media con ejercicios de hollow, arch y planchas progresivas.</p>
+            <div class="blog-meta">Ayer • 4 min</div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="entrenamiento" data-title="Entrenamiento funcional con kettlebells">
+          <div class="thumb"><img src="assets/14.jpeg" alt="Kettlebells"/></div>
+          <div class="content">
+            <span class="category-chip">Entrenamiento</span>
+            <h4 class="title">Entrenamiento funcional con kettlebells</h4>
+            <p class="excerpt">Flujos de swing, clean y press para mejorar fuerza total con técnica correcta.</p>
+            <div class="blog-meta">Hace 2 semanas • 7 min</div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="parkour" data-title="Cómo aterrizar sin lesiones">
+          <div class="thumb"><img src="assets/3.jpeg" alt="Aterrizajes seguros"/></div>
+          <div class="content">
+            <span class="category-chip">Parkour</span>
+            <h4 class="title">Cómo aterrizar sin lesiones</h4>
+            <p class="excerpt">Aprende técnicas de amortiguación y rol para proteger tus articulaciones.</p>
+            <div class="blog-meta">Hace 5 días • 3 min</div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="gimnasia" data-title="Flexibilidad activa vs pasiva">
+          <div class="thumb"><img src="assets/12.jpeg" alt="Flexibilidad"/></div>
+          <div class="content">
+            <span class="category-chip">Gimnasia</span>
+            <h4 class="title">Flexibilidad activa vs pasiva</h4>
+            <p class="excerpt">Entiende las diferencias y cómo entrenarlas para mejorar tus habilidades.</p>
+            <div class="blog-meta">Hace 4 horas • 6 min</div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="entrenamiento" data-title="Programa 3x por semana para fuerza">
+          <div class="thumb"><img src="assets/1.jpeg" alt="Programa de fuerza"/></div>
+          <div class="content">
+            <span class="category-chip">Entrenamiento</span>
+            <h4 class="title">Programa 3x por semana para fuerza</h4>
+            <p class="excerpt">Estructura tus sesiones con empuje, tracción y piernas para progresar.</p>
+            <div class="blog-meta">Hace 10 días • 8 min</div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="anuncios" data-title="Nuevo ciclo de clases de prueba">
+          <div class="thumb"><img src="assets/8.jpeg" alt="Clases de prueba"/></div>
+          <div class="content">
+            <span class="category-chip">Anuncios</span>
+            <h4 class="title">Nuevo ciclo de clases de prueba</h4>
+            <p class="excerpt">Regístrate para tu primera clase gratuita y conoce nuestras instalaciones.</p>
+            <div class="blog-meta">Hoy • 2 min</div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="parkour" data-title="Saltos de precisión: guía básica">
+          <div class="thumb"><img src="assets/5.jpeg" alt="Saltos de precisión"/></div>
+          <div class="content">
+            <span class="category-chip">Parkour</span>
+            <h4 class="title">Saltos de precisión: guía básica</h4>
+            <p class="excerpt">Cómo medir distancias, controlar la caída y aterrizar con estabilidad.</p>
+            <div class="blog-meta">Hace 6 días • 5 min</div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="gimnasia" data-title="Progresiones de parada de manos">
+          <div class="thumb"><img src="assets/2.jpeg" alt="Parada de manos"/></div>
+          <div class="content">
+            <span class="category-chip">Gimnasia</span>
+            <h4 class="title">Progresiones de parada de manos</h4>
+            <p class="excerpt">Ejercicios para construir equilibrio y fuerza de hombros paso a paso.</p>
+            <div class="blog-meta">Hace 3 semanas • 9 min</div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="entrenamiento" data-title="Calentamiento inteligente antes de entrenar">
+          <div class="thumb"><img src="assets/9.jpeg" alt="Calentamiento"/></div>
+          <div class="content">
+            <span class="category-chip">Entrenamiento</span>
+            <h4 class="title">Calentamiento inteligente antes de entrenar</h4>
+            <p class="excerpt">Movilidad dinámica y activaciones para preparar tu cuerpo de forma segura.</p>
+            <div class="blog-meta">Hace 12 días • 4 min</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Controles de carga -->
+      <div class="text-center mt-8">
+        <button id="blog-load-more" class="inline-block bg-blue-600 text-white px-5 py-3 rounded-lg font-semibold hover:bg-green-500 transition">Ver más artículos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs Mejorado -->
+  <section id="faqs" class="py-20 md:py-24 bg-gradient-to-b from-white to-gray-50 animate-fade-in">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-12 section-content">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">Preguntas Frecuentes</span>
+        </h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">Resolvemos tus dudas más comunes</p>
+      </div>
+      <div class="space-y-4">
+        <div class="bg-gray-100 p-4 rounded-lg shadow-md cursor-pointer faq-item" onclick="toggleAccordion(this)">
+          <h3 class="faq-title text-lg font-semibold text-gray-900">¿Cuáles son los horarios?</h3>
+          <div class="accordion-content mt-3">
+            <p class="text-gray-700">Lunes a Viernes: 6 AM - 10 PM, Sábado: 7 AM - 8 PM, Domingo: 8 AM - 6 PM.</p>
+          </div>
+        </div>
+        <div class="bg-gray-100 p-4 rounded-lg shadow-md cursor-pointer faq-item" onclick="toggleAccordion(this)">
+          <h3 class="faq-title text-lg font-semibold text-gray-900">¿Ofrecen clases para principiantes?</h3>
+          <div class="accordion-content mt-3">
+            <p class="text-gray-700">Sí, tenemos clases adaptadas para todos los niveles.</p>
+          </div>
+        </div>
+        <div class="bg-gray-100 p-4 rounded-lg shadow-md cursor-pointer faq-item" onclick="toggleAccordion(this)">
+          <h3 class="faq-title text-lg font-semibold text-gray-900">¿Cómo me inscribo?</h3>
+          <div class="accordion-content mt-3">
+            <p class="text-gray-700">A través del formulario de contacto o visitándonos en persona.</p>
+          </div>
+        </div>
+      
+      <!-- Más FAQs: Categorías y preguntas adicionales -->
+      <hr class="my-8">
+      <h3 class="text-xl font-bold text-green-600 mb-4">Membresías</h3>
+      <div class="bg-gray-100 p-4 rounded-lg shadow-md cursor-pointer faq-item" onclick="toggleAccordion(this)">
+        <h3 class="faq-title text-lg font-semibold text-gray-900">¿Qué incluye cada plan de membresía?</h3>
+        <div class="accordion-content mt-3">
+          <ul class="list-disc pl-5 text-gray-700 space-y-1">
+            <li>Acceso ilimitado al gimnasio.</li>
+            <li>Clases grupales (según plan).</li>
+            <li>Sesión de evaluación inicial y plan personalizado.</li>
+            <li>Descuentos en eventos y talleres.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bg-gray-100 p-4 rounded-lg shadow-md cursor-pointer faq-item" onclick="toggleAccordion(this)">
+        <h3 class="faq-title text-lg font-semibold text-gray-900">¿Tienen periodo de prueba?</h3>
+        <div class="accordion-content mt-3">
+          <p class="text-gray-700">Sí, ofrecemos una clase de prueba gratuita en la primera visita. Agenda desde la sección de <a href="#contacto" class="text-blue-600 hover:underline">Contacto</a>.</p>
+        </div>
+      </div>
+      <div class="bg-gray-100 p-4 rounded-lg shadow-md cursor-pointer faq-item" onclick="toggleAccordion(this)">
+        <h3 class="faq-title text-lg font-semibold text-gray-900">¿Cómo pauso o cancelo mi membresía?</h3>
+        <div class="accordion-content mt-3">
+          <p class="text-gray-700">Puedes solicitar la pausa por hasta 30 días al año o la cancelación escribiendo a soporte con 48 horas de anticipación.</p>
+        </div>
+      </div>
+      
+      <h3 class="text-xl font-bold text-green-600 mb-4 mt-8">Clases y Horarios</h3>
+      <div class="bg-gray-100 p-4 rounded-lg shadow-md cursor-pointer faq-item" onclick="toggleAccordion(this)">
+        <h3 class="faq-title text-lg font-semibold text-gray-900">¿Para qué edades y niveles son las clases?</h3>
+        <div class="accordion-content mt-3">
+          <p class="text-gray-700">Tenemos grupos desde niños (8+) hasta adultos. Los niveles se clasifican en principiante, intermedio y avanzado.</p>
+        </div>
+      </div>
+      <div class="bg-gray-100 p-4 rounded-lg shadow-md cursor-pointer faq-item" onclick="toggleAccordion(this)">
+        <h3 class="faq-title text-lg font-semibold text-gray-900">¿Cómo reservo un cupo?</h3>
+        <div class="accordion-content mt-3">
+          <p class="text-gray-700">Reserva desde la sección de <a href="#reservas" class="text-blue-600 hover:underline">Reservas</a>. Si el grupo está lleno, entra a la lista de espera.</p>
+        </div>
+      </div>
+      <div class="bg-gray-100 p-4 rounded-lg shadow-md cursor-pointer faq-item" onclick="toggleAccordion(this)">
+        <h3 class="faq-title text-lg font-semibold text-gray-900">¿Puedo cambiar mi horario?</h3>
+        <div class="accordion-content mt-3">
+          <p class="text-gray-700">Sí, puedes solicitar cambio con 24 horas de anticipación según disponibilidad.</p>
+        </div>
+      </div>
+      
+      <h3 class="text-xl font-bold text-green-600 mb-4 mt-8">Instalaciones y Seguridad</h3>
+      <div class="bg-gray-100 p-4 rounded-lg shadow-md cursor-pointer faq-item" onclick="toggleAccordion(this)">
+        <h3 class="faq-title text-lg font-semibold text-gray-900">¿Con qué equipo cuentan?</h3>
+        <div class="accordion-content mt-3">
+          <p class="text-gray-700">Contamos con barras, colchonetas profesionales, cajones de salto, zonas de fuerza y área de movilidad.</p>
+        </div>
+      </div>
+      <div class="bg-gray-100 p-4 rounded-lg shadow-md cursor-pointer faq-item" onclick="toggleAccordion(this)">
+        <h3 class="faq-title text-lg font-semibold text-gray-900">¿Qué medidas de seguridad aplican?</h3>
+        <div class="accordion-content mt-3">
+          <ul class="list-disc pl-5 text-gray-700 space-y-1">
+            <li>Calentamiento guiado obligatorio.</li>
+            <li>Progresiones seguras por nivel.</li>
+            <li>Entrenadores certificados presentes en cada sesión.</li>
+            <li>Protocolos de limpieza y desinfección diarios.</li>
+          </ul>
+        </div>
+      </div>
+      
+      <h3 class="text-xl font-bold text-green-600 mb-4 mt-8">Pagos y Facturación</h3>
+      <div class="bg-gray-100 p-4 rounded-lg shadow-md cursor-pointer faq-item" onclick="toggleAccordion(this)">
+        <h3 class="faq-title text-lg font-semibold text-gray-900">¿Qué métodos de pago aceptan?</h3>
+        <div class="accordion-content mt-3">
+          <p class="text-gray-700">Efectivo, tarjeta de crédito/débito y transferencias. Próximamente pagos en línea con Stripe.</p>
+        </div>
+      </div>
+      <div class="bg-gray-100 p-4 rounded-lg shadow-md cursor-pointer faq-item" onclick="toggleAccordion(this)">
+        <h3 class="faq-title text-lg font-semibold text-gray-900">¿Emiten facturas?</h3>
+        <div class="accordion-content mt-3">
+          <p class="text-gray-700">Sí, podemos emitir factura. Compártenos tus datos fiscales dentro de los primeros 5 días del mes.</p>
+        </div>
+      </div>
+      <div class="bg-gray-100 p-4 rounded-lg shadow-md cursor-pointer faq-item" onclick="toggleAccordion(this)">
+        <h3 class="faq-title text-lg font-semibold text-gray-900">¿Cuál es la política de reembolsos?</h3>
+        <div class="accordion-content mt-3">
+          <p class="text-gray-700">Los reembolsos se analizan caso por caso. Si no puedes continuar por razones médicas o logísticas, contáctanos y buscamos una solución.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO con Formulario Validado y Calculadora IMC -->
+  <section id="contacto" class="py-20 bg-gray-100 animate-fade-in">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-blue-700 mb-8" data-translate="contact.titulo">Contacto</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Formulario de Contacto -->
+        <form id="contact-form" class="space-y-4 bg-white p-6 rounded-xl shadow-md" onsubmit="validateForm(event)">
+          <input type="text" id="nombre" placeholder="Nombre" data-translate="contact.nombre" class="w-full p-3 rounded-md border border-gray-300" required>
+          <input type="email" id="correo" placeholder="Correo" data-translate="contact.correo" class="w-full p-3 rounded-md border border-gray-300" required>
+          <textarea id="mensaje" placeholder="Escribe tu mensaje o solicitud" data-translate="contact.mensaje" class="w-full p-3 rounded-md border border-gray-300" required></textarea>
+          <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-md font-semibold hover:bg-green-500" data-translate="contact.enviar">Enviar</button>
+          <p id="form-message" class="text-center text-green-500 hidden" data-translate="contact.mensajeEnviado">¡Mensaje enviado!</p>
+        </form>
+        <!-- Mapa Mejorado -->
+        <div class="section-content rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.658!2d-99.133208!3d19.432608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f92b29a1f5b7%3A0x5e6c9e7a4e4d4e4!2sCiudad%20de%20M%C3%A9xico%2C%20CDMX%2C%20M%C3%A9xico!5e0!3m2!1ses!2smx!4v1729012345678!5m2!1ses!2smx" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+      <!-- Sistema de Reservas (Formulario Simple) -->
+      <div id="reservas" class="mt-12 scroll-mt-24">
+        <div class="booking-cta relative overflow-hidden rounded-2xl shadow-2xl">
+          <div class="absolute inset-0 booking-cta-bg"></div>
+          <div class="relative z-10 p-6 md:p-8 text-center">
+            <div class="flex items-center justify-center gap-3 mb-4">
+              <span class="booking-badge">Cupos limitados</span>
+              <span class="booking-badge badge-accent">Primera clase gratis</span>
+            </div>
+            <h3 class="text-3xl md:text-4xl font-extrabold text-white mb-3" data-translate="contact.reservaClase">Reserva tu clase</h3>
+            <p class="text-white/90 max-w-2xl mx-auto mb-6" data-translate="contact.reservaDesc">Elige fecha y horario, y asegura tu lugar en Parkour, Gimnasia o Entrenamiento Personal.</p>
+            <div class="text-white/80 text-sm" data-translate="contact.tiempoEstimado">Tiempo estimado: 30 segundos</div>
+          </div>
+        </div>
+
+        <form id="booking-form" aria-label="Formulario de reserva de clase" class="booking-form mx-auto max-w-3xl bg-white rounded-2xl shadow-xl p-6 md:p-8 mt-6">
+          <div class="booking-grid">
+            <div>
+              <label for="booking-name" class="block text-sm font-semibold text-gray-700 mb-1" data-translate="contact.nombreCompleto">Nombre completo</label>
+              <input id="booking-name" name="name" type="text" required placeholder="Tu nombre" class="w-full p-3 rounded-md border border-gray-300 input-focus" />
+            </div>
+            <div>
+              <label for="booking-phone" class="block text-sm font-semibold text-gray-700 mb-1" data-translate="contact.telefono">Teléfono</label>
+              <input id="booking-phone" name="phone" type="tel" required placeholder="Ej: 55 1234 5678" pattern="[0-9\s\-\+]{8,14}" class="w-full p-3 rounded-md border border-gray-300 input-focus" />
+            </div>
+            <div>
+              <label for="booking-email" class="block text-sm font-semibold text-gray-700 mb-1" data-translate="contact.correoOpcional">Correo (opcional)</label>
+              <input id="booking-email" name="email" type="email" placeholder="tucorreo@ejemplo.com" class="w-full p-3 rounded-md border border-gray-300 input-focus" />
+            </div>
+            <div>
+              <label for="booking-class" class="block text-sm font-semibold text-gray-700 mb-1" data-translate="contact.tipoClase">Tipo de clase</label>
+              <select id="booking-class" name="class" required class="w-full p-3 rounded-md border border-gray-300 input-focus">
+                <option value="" disabled selected data-translate="contact.seleccionaOpcion">Selecciona una opción</option>
+                <option value="Parkour">Parkour</option>
+                <option value="Gimnasia">Gimnasia</option>
+                <option value="Entrenamiento Personal">Entrenamiento Personal</option>
+              </select>
+            </div>
+            <div>
+              <label for="booking-level" class="block text-sm font-semibold text-gray-700 mb-1" data-translate="contact.nivel">Nivel</label>
+              <select id="booking-level" name="level" required class="w-full p-3 rounded-md border border-gray-300 input-focus">
+                <option value="" disabled selected data-translate="contact.seleccionaNivel">Selecciona tu nivel</option>
+                <option value="Principiante" data-translate="contact.principiante">Principiante</option>
+                <option value="Intermedio" data-translate="contact.intermedio">Intermedio</option>
+                <option value="Avanzado" data-translate="contact.avanzado">Avanzado</option>
+              </select>
+            </div>
+            <div>
+              <label for="booking-date" class="block text-sm font-semibold text-gray-700 mb-1" data-translate="contact.fecha">Fecha</label>
+              <input id="booking-date" name="date" type="date" required class="w-full p-3 rounded-md border border-gray-300 input-focus" />
+            </div>
+            <div>
+              <label for="booking-time" class="block text-sm font-semibold text-gray-700 mb-1" data-translate="contact.horario">Horario</label>
+              <select id="booking-time" name="time" required class="w-full p-3 rounded-md border border-gray-300 input-focus">
+                <option value="" disabled selected data-translate="contact.seleccionaHorario">Selecciona un horario</option>
+                <option>06:30</option>
+                <option>09:30</option>
+                <option>10:00</option>
+                <option>16:00</option>
+                <option>17:00</option>
+                <option>18:00</option>
+                <option>18:30</option>
+                <option>19:00</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-4 text-sm text-gray-600 flex items-start gap-2">
+            <span class="inline-block px-2 py-1 rounded-md bg-green-100 text-green-700 font-semibold">Alta disponibilidad</span>
+            <span>Confirmaremos tu reserva por WhatsApp o correo. Cancelación sin costo hasta 24h antes.</span>
+          </div>
+
+          <button type="submit" class="w-full mt-6 bg-blue-600 text-white py-3 rounded-md font-semibold hover:bg-green-500 transition-colors" data-translate="contact.reservarAhora">Reservar ahora</button>
+
+          <p id="booking-message" class="mt-4 text-center text-green-600 hidden" data-translate="contact.reservaRegistrada">¡Reserva registrada! Te contactaremos para confirmar tu lugar.</p>
+        </form>
+      </div>
+      <!-- Horarios trasladados a la sección de Servicios -->
+    </div>
+  </section>
+
+  <!-- Integración Redes Sociales -->
+  <section class="py-10 bg-blue-700 text-white text-center">
+    <h3 class="text-2xl font-bold mb-6">Síguenos en Redes</h3>
+    <div class="flex justify-center space-x-6">
+      <a href="https://facebook.com/gymserra" target="_blank">Facebook</a>
+      <a href="https://instagram.com/gymserra" target="_blank">Instagram</a>
+      <a href="https://twitter.com/gymserra" target="_blank">Twitter</a>
+      <a href="https://youtube.com/gymserra" target="_blank">YouTube</a>
+    </div>
+  </section>
+
+  <!-- FOOTER Mejorado -->
+  <footer class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white py-8 md:py-10">
+    <div class="max-w-7xl mx-auto px-4 md:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-6">
+        <!-- Lista de navegación -->
+        <nav class="section-content">
+          <h4 class="text-base font-semibold mb-3 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            Navegación
+          </h4>
+          <ul class="space-y-1.5">
+            <li><a href="#inicio" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-1.5 group">
+              <span class="w-1 h-1 rounded-full bg-gray-400 group-hover:bg-white transition-colors"></span>
+              Inicio
+            </a></li>
+            <li><a href="#nosotros" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-1.5 group">
+              <span class="w-1 h-1 rounded-full bg-gray-400 group-hover:bg-white transition-colors"></span>
+              Nosotros
+            </a></li>
+            <li><a href="#servicios" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-1.5 group">
+              <span class="w-1 h-1 rounded-full bg-gray-400 group-hover:bg-white transition-colors"></span>
+              Servicios
+            </a></li>
+            <li><a href="#precios" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-1.5 group">
+              <span class="w-1 h-1 rounded-full bg-gray-400 group-hover:bg-white transition-colors"></span>
+              Precios
+            </a></li>
+            <li><a href="#entrenadores" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-1.5 group">
+              <span class="w-1 h-1 rounded-full bg-gray-400 group-hover:bg-white transition-colors"></span>
+              Entrenadores
+            </a></li>
+            <li><a href="#testimonios" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-1.5 group">
+              <span class="w-1 h-1 rounded-full bg-gray-400 group-hover:bg-white transition-colors"></span>
+              Testimonios
+            </a></li>
+            <li><a href="#galeria" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-1.5 group">
+              <span class="w-1 h-1 rounded-full bg-gray-400 group-hover:bg-white transition-colors"></span>
+              Galería
+            </a></li>
+            <li><a href="tienda.php" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-1.5 group">
+              <span class="w-1 h-1 rounded-full bg-gray-400 group-hover:bg-white transition-colors"></span>
+              Tienda
+            </a></li>
+            <li><a href="#contacto" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-1.5 group">
+              <span class="w-1 h-1 rounded-full bg-gray-400 group-hover:bg-white transition-colors"></span>
+              Contacto
+            </a></li>
+          </ul>
+        </nav>
+        
+        <!-- Información de contacto -->
+        <div class="section-content">
+          <h4 class="text-base font-semibold mb-3 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+            Contacto
+          </h4>
+          <ul class="space-y-2 text-sm text-gray-300">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              <span>Calle Principal 123, Ciudad de México</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+              </svg>
+              <span>+52 55 1234 5678</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+              <span>info@gymserra.com</span>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Redes sociales -->
+        <div class="section-content">
+          <h4 class="text-base font-semibold mb-3 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+            </svg>
+            Síguenos
+          </h4>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://facebook.com/gymserra" target="_blank" class="w-9 h-9 rounded-lg bg-gray-700 hover:bg-blue-600 flex items-center justify-center transition-colors group">
+              <svg class="w-4 h-4 text-white group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+            <a href="https://instagram.com/gymserra" target="_blank" class="w-9 h-9 rounded-lg bg-gray-700 hover:bg-gradient-to-r hover:from-purple-500 hover:to-pink-500 flex items-center justify-center transition-all group">
+              <svg class="w-4 h-4 text-white group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+            <a href="https://twitter.com/gymserra" target="_blank" class="w-9 h-9 rounded-lg bg-gray-700 hover:bg-blue-400 flex items-center justify-center transition-colors group">
+              <svg class="w-4 h-4 text-white group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+              </svg>
+            </a>
+            <a href="https://youtube.com/gymserra" target="_blank" class="w-9 h-9 rounded-lg bg-gray-700 hover:bg-red-600 flex items-center justify-center transition-colors group">
+              <svg class="w-4 h-4 text-white group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Copyright -->
+      <div class="border-t border-gray-700 pt-4 mt-4 text-center">
+        <p class="text-xs md:text-sm text-gray-400">&copy; 2025 Gym Serra. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="translations.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
